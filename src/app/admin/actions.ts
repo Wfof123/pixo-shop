@@ -169,3 +169,9 @@ export async function setOrderPaidAction(form: FormData) {
   await store.updateOrderPaid(id, paid);
   revalidatePath("/admin", "layout");
 }
+
+export async function deleteOrderAction(form: FormData) {
+  await requireAdmin();
+  await store.deleteOrder(String(form.get("id")));
+  revalidatePath("/admin", "layout");
+}

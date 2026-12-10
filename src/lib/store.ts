@@ -221,6 +221,16 @@ export async function updateOrderPaid(id: string, isPaid: boolean) {
   check(await getSupabase().from("orders").update({ is_paid: isPaid }).eq("id", id));
 }
 
+export async function deleteOrder(id: string) {
+  if (isSupabaseConfigured && !isUuid(id)) return;
+  if (!isSupabaseConfigured) {
+    const db = demo();
+    db.orders = db.orders.filter((o) => o.id !== id);
+    return;
+  }
+  check(await getSupabase().from("orders").delete().eq("id", id));
+}
+
 export async function orderStats() {
   const orders = await listOrders();
   const count = (s: OrderStatus) => orders.filter((o) => o.status === s).length;

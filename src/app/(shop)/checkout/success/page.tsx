@@ -31,8 +31,13 @@ export default async function SuccessPage({ searchParams }: PageProps<"/checkout
           <div className="mt-8 rounded-3xl border-2 border-brand-sky bg-brand-light p-5 text-left">
             <p className="text-lg font-black">Оплата переводом на карту</p>
             <p className="mt-2 text-sm font-medium text-gray-700">{payment.note}</p>
-            <p className="mt-1 text-sm font-bold">
-              <a className="text-brand underline" href={`mailto:${shop.email}`}>{shop.email}</a>
+            <p className="mt-2 text-sm font-bold">
+              Чек — в Telegram{" "}
+              <a className="text-brand underline" href={shop.telegram} target="_blank" rel="noreferrer">{shop.telegramHandle}</a>
+            </p>
+            <p className="mt-1 text-sm font-medium text-gray-600">
+              Если что-то пошло не так — напишите на{" "}
+              <a className="font-bold text-brand underline" href={`mailto:${shop.email}`}>{shop.email}</a>
             </p>
           </div>
           <div className="mt-6 grid gap-3">

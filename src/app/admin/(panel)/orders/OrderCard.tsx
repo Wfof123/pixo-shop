@@ -1,6 +1,7 @@
 import { formatDate, formatPrice } from "@/lib/format";
 import { ORDER_STATUSES, type Order } from "@/lib/types";
 import { setOrderPaidAction } from "@/app/admin/actions";
+import { DeleteOrderButton } from "./DeleteOrderButton";
 import { StatusSelect } from "./StatusSelect";
 
 const colors: Record<string, string> = {
@@ -34,6 +35,7 @@ export function OrderCard({ order }: { order: Order }) {
             </button>
           </form>
           <StatusSelect id={order.id} status={order.status} />
+          {order.status === "completed" && <DeleteOrderButton id={order.id} />}
         </div>
       </div>
       <div className="mt-4 grid gap-4 md:grid-cols-2">

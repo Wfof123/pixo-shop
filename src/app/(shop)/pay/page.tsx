@@ -46,7 +46,13 @@ export default async function PayPage({ searchParams }: PageProps<"/pay">) {
         </li>
         <li className="flex gap-3">
           <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-light text-sm font-black text-brand">2</span>
-          Пришлите чек на почту <a className="font-bold text-brand underline" href={`mailto:${shop.email}`}>{shop.email}</a> или в Telegram.
+          <span>
+            Пришлите чек в Telegram{" "}
+            <a className="font-bold text-brand underline" href={shop.telegram} target="_blank" rel="noreferrer">
+              {shop.telegramHandle}
+            </a>
+            .
+          </span>
         </li>
         <li className="flex gap-3">
           <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-light text-sm font-black text-brand">3</span>
@@ -56,7 +62,11 @@ export default async function PayPage({ searchParams }: PageProps<"/pay">) {
 
       <p className="mt-6 text-sm font-medium text-gray-500">{payment.note}</p>
       <p className="mt-1 text-sm font-medium text-gray-500">
-        Вопросы — <a className="font-bold text-ink" href={`tel:${shop.phone.replace(/[^\d+]/g, "")}`}>{shop.phone}</a>
+        Если что-то пошло не так — напишите на почту{" "}
+        <a className="font-bold text-brand underline" href={`mailto:${shop.email}`}>{shop.email}</a>
+      </p>
+      <p className="mt-1 text-sm font-medium text-gray-500">
+        Вопросы по доставке — <a className="font-bold text-ink" href={`tel:${shop.phone.replace(/[^\d+]/g, "")}`}>{shop.phone}</a>
       </p>
 
       <div className="mt-8 flex flex-wrap gap-3">

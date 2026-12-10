@@ -4,7 +4,8 @@ export const shop = {
   tagline: "Фигурки, игрушки и декор, напечатанные на 3D-принтере",
   phone: "+7 (915) 799-02-02",
   email: "korotinmaksaj@gmail.com",
-  telegram: "https://t.me/",
+  telegram: "https://t.me/zerokS2012",
+  telegramHandle: "@zerokS2012",
   city: "Ковров",
   workHours: "Ежедневно с 10:00 до 20:00",
   currency: "₽",
@@ -17,7 +18,7 @@ export const payment = {
   enabled: true,
   cardNumber: "2202 2088 5707 3382",
   cardHolder: "Даниил Коротенко",
-  note: "После перевода пришлите чек на почту или в Telegram — мы подтвердим заказ и отправим его.",
+  note: "После перевода пришлите чек в Telegram — мы подтвердим заказ и отправим его.",
 };
 
 export function deliveryCost(subtotal: number) {

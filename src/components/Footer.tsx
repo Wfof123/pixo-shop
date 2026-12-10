@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { shop } from "@/lib/config";
+import { payment, shop } from "@/lib/config";
 import { CardIcon, HeartIcon, TruckIcon } from "./icons";
 
 export function InfoBlocks() {
   const items = [
     { icon: TruckIcon, title: "Доставка", text: `По всей России курьером и в пункты выдачи. Бесплатно от ${shop.freeDeliveryFrom.toLocaleString("ru-RU")} ₽, иначе ${shop.deliveryPrice} ₽.` },
-    { icon: CardIcon, title: "Оплата", text: "Наличными или картой при получении. После заказа менеджер свяжется с вами для подтверждения." },
+    { icon: CardIcon, title: "Оплата", text: payment.enabled ? `Переводом на карту после оформления заказа. Чек пришлите в Telegram ${shop.telegramHandle} — подтвердим и отправим.` : "Наличными или картой при получении. После заказа менеджер свяжется с вами для подтверждения." },
     { icon: HeartIcon, title: "Качество", text: "Каждое изделие печатаем и проверяем вручную. Если что-то не так — обменяем или вернём деньги." },
   ];
   return (
