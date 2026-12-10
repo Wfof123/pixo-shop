@@ -180,7 +180,7 @@ export async function createOrder(order: NewOrder): Promise<number> {
   if (!isSupabaseConfigured) {
     const db = demo();
     const number = db.nextOrder++;
-    db.orders.unshift({ ...order, id: randomUUID(), number, status: "new", created_at: new Date().toISOString() });
+    db.orders.unshift({ ...order, id: randomUUID(), number, status: "new", is_paid: false, created_at: new Date().toISOString() });
     for (const it of order.items) {
       const p = db.products.find((x) => x.id === it.product_id);
       if (p) p.popularity += it.qty;
@@ -211,6 +211,16 @@ export async function updateOrderStatus(id: string, status: OrderStatus) {
   check(await getSupabase().from("orders").update({ status }).eq("id", id));
 }
 
+export async function updateOrderPaid(id: string, isPaid: boolean) {
+  if (isSupabaseConfigured && !isUuid(id)) return;
+  if (!isSupabaseConfigured) {
+    const o = demo().orders.find((x) => x.id === id);
+    if (o) o.is_paid = isPaid;
+    return;
+  }
+  check(await getSupabase().from("orders").update({ is_paid: isPaid }).eq("id", id));
+}
+
 export async function orderStats() {
   const orders = await listOrders();
   const count = (s: OrderStatus) => orders.filter((o) => o.status === s).length;
@@ -220,6 +230,7 @@ export async function orderStats() {
     processing: count("processing"),
     shipped: count("shipped"),
     completed: count("completed"),
+    unpaid: orders.filter((o) => !o.is_paid).length,
     revenue: orders.filter((o) => o.status === "completed").reduce((s, o) => s + o.total, 0),
   };
 }

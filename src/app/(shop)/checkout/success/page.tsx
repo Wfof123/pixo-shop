@@ -26,33 +26,28 @@ export default async function SuccessPage({ searchParams }: PageProps<"/checkout
         Мы свяжемся с вами в ближайшее время, чтобы подтвердить заказ и согласовать доставку. Если есть вопросы — звоните: <a className="font-bold text-ink" href={`tel:${shop.phone.replace(/[^\d+]/g, "")}`}>{shop.phone}</a>
       </p>
 
-      {payment.enabled && (
-        <div className="mt-8 rounded-3xl border-2 border-brand-sky bg-brand-light p-5 text-left">
-          <p className="text-lg font-black">Оплата переводом на карту</p>
-          <dl className="mt-3 space-y-2 text-sm font-medium text-gray-700">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <dt className="text-gray-500">Номер карты</dt>
-              <dd className="select-all text-lg font-extrabold tracking-wide text-ink">{payment.cardNumber}</dd>
-            </div>
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <dt className="text-gray-500">Получатель</dt>
-              <dd className="font-bold text-ink">{payment.cardHolder}</dd>
-            </div>
-            {total > 0 && (
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <dt className="text-gray-500">Сумма</dt>
-                <dd className="font-bold text-ink">{formatPrice(total)}</dd>
-              </div>
-            )}
-          </dl>
-          <p className="mt-3 text-sm font-medium text-gray-600">{payment.note}</p>
-          <p className="mt-1 text-sm font-bold">
-            <a className="text-brand underline" href={`mailto:${shop.email}`}>{shop.email}</a>
-          </p>
-        </div>
+      {payment.enabled ? (
+        <>
+          <div className="mt-8 rounded-3xl border-2 border-brand-sky bg-brand-light p-5 text-left">
+            <p className="text-lg font-black">Оплата переводом на карту</p>
+            <p className="mt-2 text-sm font-medium text-gray-700">{payment.note}</p>
+            <p className="mt-1 text-sm font-bold">
+              <a className="text-brand underline" href={`mailto:${shop.email}`}>{shop.email}</a>
+            </p>
+          </div>
+          <div className="mt-6 grid gap-3">
+            <Link
+              href={`/pay${order ? `?order=${order}${total ? `&total=${total}` : ""}` : ""}`}
+              className="btn-primary py-4 text-lg"
+            >
+              Оплатить {total > 0 ? formatPrice(total) : "заказ"}
+            </Link>
+            <Link href="/" className="text-sm font-bold text-gray-500 hover:text-ink">Вернуться в магазин</Link>
+          </div>
+        </>
+      ) : (
+        <Link href="/" className="btn-primary mt-8">Вернуться в магазин</Link>
       )}
-
-      <Link href="/" className="btn-primary mt-8">Вернуться в магазин</Link>
     </div>
   );
 }

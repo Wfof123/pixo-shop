@@ -51,9 +51,10 @@ export type Order = {
   delivery: number;
   total: number;
   status: OrderStatus;
+  is_paid: boolean;
   created_at: string;
 };
 
-export type NewOrder = Omit<Order, "id" | "number" | "status" | "created_at">;
+export type NewOrder = Omit<Order, "id" | "number" | "status" | "created_at" | "is_paid">;
 
 export type ProductInput = Omit<Product, "id" | "created_at" | "popularity">;

@@ -9,6 +9,7 @@ export default async function AdminHome() {
   const [stats, products, orders] = await Promise.all([orderStats(), listProducts({ includeHidden: true }), listOrders("new")]);
   const cards = [
     { label: "Новые заказы", value: stats.new, href: "/admin/orders?status=new", accent: true },
+    { label: "Не оплачены", value: stats.unpaid, href: "/admin/orders" },
     { label: "В обработке", value: stats.processing, href: "/admin/orders?status=processing" },
     { label: "Отправлены", value: stats.shipped, href: "/admin/orders?status=shipped" },
     { label: "Завершены", value: stats.completed, href: "/admin/orders?status=completed" },

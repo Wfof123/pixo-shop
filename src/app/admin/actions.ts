@@ -161,3 +161,11 @@ export async function setOrderStatusAction(form: FormData) {
   await store.updateOrderStatus(String(form.get("id")), status);
   revalidatePath("/admin", "layout");
 }
+
+export async function setOrderPaidAction(form: FormData) {
+  await requireAdmin();
+  const id = String(form.get("id"));
+  const paid = String(form.get("paid")) === "1";
+  await store.updateOrderPaid(id, paid);
+  revalidatePath("/admin", "layout");
+}

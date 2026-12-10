@@ -1,5 +1,6 @@
 import { formatDate, formatPrice } from "@/lib/format";
 import { ORDER_STATUSES, type Order } from "@/lib/types";
+import { setOrderPaidAction } from "@/app/admin/actions";
 import { StatusSelect } from "./StatusSelect";
 
 const colors: Record<string, string> = {
@@ -16,8 +17,24 @@ export function OrderCard({ order }: { order: Order }) {
       <div className="flex flex-wrap items-center gap-3">
         <h3 className="text-xl font-black">№ {order.number}</h3>
         <span className={`rounded-full px-3 py-1 text-xs font-extrabold ${colors[order.status]}`}>{label}</span>
+        <span
+          className={`rounded-full px-3 py-1 text-xs font-extrabold ${
+            order.is_paid ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-700"
+          }`}
+        >
+          {order.is_paid ? "Оплачен" : "Не оплачен"}
+        </span>
         <span className="text-sm font-semibold text-gray-500">{formatDate(order.created_at)}</span>
-        <div className="ml-auto"><StatusSelect id={order.id} status={order.status} /></div>
+        <div className="ml-auto flex items-center gap-3">
+          <form action={setOrderPaidAction}>
+            <input type="hidden" name="id" value={order.id} />
+            <input type="hidden" name="paid" value={order.is_paid ? "0" : "1"} />
+            <button className="rounded-full border-2 border-gray-200 px-3 py-1 text-xs font-extrabold text-gray-600 hover:border-brand hover:text-brand">
+              {order.is_paid ? "Снять оплату" : "Отметить оплату"}
+            </button>
+          </form>
+          <StatusSelect id={order.id} status={order.status} />
+        </div>
       </div>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         <dl className="space-y-1 text-sm font-semibold">
