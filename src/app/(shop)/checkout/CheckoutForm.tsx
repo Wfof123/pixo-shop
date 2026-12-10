@@ -64,6 +64,15 @@ export function CheckoutForm() {
             <Field name="name" label="Имя" placeholder="Как к вам обращаться" autoComplete="name" required defaultValue={v.name} error={f.name} />
             <Field name="phone" label="Телефон" placeholder="+7 900 000-00-00" type="tel" inputMode="tel" autoComplete="tel" required defaultValue={v.phone} error={f.phone} />
           </div>
+          <Field
+            name="telegram"
+            label="Ник в Telegram"
+            placeholder="@username"
+            required
+            defaultValue={v.telegram}
+            error={f.telegram}
+          />
+          <p className="-mt-3 text-sm font-medium text-gray-500">Нужен, чтобы мы могли написать вам по заказу.</p>
           <Field name="city" label="Город" placeholder="Например, Москва" autoComplete="address-level2" required defaultValue={v.city} error={f.city} />
           <Field name="address" label="Адрес доставки" placeholder="Улица, дом, квартира или пункт выдачи" autoComplete="street-address" required defaultValue={v.address} error={f.address} />
           <Field name="comment" label="Комментарий к заказу" placeholder="Цвет, удобное время звонка, пожелания…" textarea defaultValue={v.comment} error={f.comment} />
@@ -73,7 +82,7 @@ export function CheckoutForm() {
           <button type="submit" disabled={pending} className="btn-primary w-full !py-4 text-lg">
             {pending ? "Отправляем…" : `Подтвердить заказ на ${formatPrice(subtotal + delivery)}`}
           </button>
-          <p className="text-center text-sm font-medium text-gray-500">Оплата при получении. Мы позвоним для подтверждения заказа.</p>
+          <p className="text-center text-sm font-medium text-gray-500">Мы напишем вам в Telegram или позвоним, чтобы подтвердить заказ.</p>
         </form>
 
         <aside className="h-fit rounded-[2rem] bg-brand-light p-6 lg:sticky lg:top-28">

@@ -43,6 +43,7 @@ export type Order = {
   number: number;
   customer_name: string;
   phone: string;
+  telegram: string;
   city: string;
   address: string;
   comment: string;

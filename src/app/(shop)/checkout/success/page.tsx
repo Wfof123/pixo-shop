@@ -37,7 +37,9 @@ export default async function SuccessPage({ searchParams }: PageProps<"/checkout
             </p>
             <p className="mt-1 text-sm font-medium text-gray-600">
               Если что-то пошло не так — напишите на{" "}
-              <a className="font-bold text-brand underline" href={`mailto:${shop.email}`}>{shop.email}</a>
+              <a className="font-bold text-brand underline" href={`mailto:${shop.email}`}>{shop.email}</a>{" "}
+              или в Telegram{" "}
+              <a className="font-bold text-brand underline" href={shop.telegram} target="_blank" rel="noreferrer">{shop.telegramHandle}</a>.
             </p>
           </div>
           <div className="mt-6 grid gap-3">

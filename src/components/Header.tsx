@@ -31,6 +31,17 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 bg-brand text-white shadow-[0_6px_20px_-12px_rgb(48_120_245/0.9)]">
+        <a
+          href={shop.channel}
+          target="_blank"
+          rel="noreferrer"
+          className="block bg-ink text-center transition hover:bg-ink/90"
+        >
+          <span className="flex flex-wrap items-center justify-center gap-x-2 px-4 py-1.5 text-[13px] font-semibold text-white/75 sm:text-sm">
+            Новинки и скидки — в Telegram
+            <span className="font-extrabold text-white underline">{shop.channelHandle}</span>
+          </span>
+        </a>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-20 sm:px-8">
           <Link href="/" className="text-[1.65rem] font-extrabold tracking-tight sm:text-3xl">
             {shop.name}
@@ -75,6 +86,9 @@ export function Header() {
           <div className="mt-auto rounded-3xl bg-brand-light p-5 text-sm font-semibold text-gray-700">
             <p className="text-base font-extrabold text-ink">{shop.phone}</p>
             <p className="mt-1">{shop.workHours}</p>
+            <a href={shop.channel} target="_blank" rel="noreferrer" className="mt-2 inline-block font-extrabold text-brand underline">
+              Новости и новинки — {shop.channelHandle}
+            </a>
           </div>
         </aside>
       </div>

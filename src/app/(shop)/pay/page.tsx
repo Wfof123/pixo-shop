@@ -63,7 +63,9 @@ export default async function PayPage({ searchParams }: PageProps<"/pay">) {
       <p className="mt-6 text-sm font-medium text-gray-500">{payment.note}</p>
       <p className="mt-1 text-sm font-medium text-gray-500">
         Если что-то пошло не так — напишите на почту{" "}
-        <a className="font-bold text-brand underline" href={`mailto:${shop.email}`}>{shop.email}</a>
+        <a className="font-bold text-brand underline" href={`mailto:${shop.email}`}>{shop.email}</a>{" "}
+        или в Telegram{" "}
+        <a className="font-bold text-brand underline" href={shop.telegram} target="_blank" rel="noreferrer">{shop.telegramHandle}</a>.
       </p>
       <p className="mt-1 text-sm font-medium text-gray-500">
         Вопросы по доставке — <a className="font-bold text-ink" href={`tel:${shop.phone.replace(/[^\d+]/g, "")}`}>{shop.phone}</a>

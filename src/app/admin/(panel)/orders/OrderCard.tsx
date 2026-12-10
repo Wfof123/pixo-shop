@@ -42,6 +42,14 @@ export function OrderCard({ order }: { order: Order }) {
         <dl className="space-y-1 text-sm font-semibold">
           <div><dt className="inline text-gray-500">Имя: </dt><dd className="inline">{order.customer_name}</dd></div>
           <div><dt className="inline text-gray-500">Телефон: </dt><dd className="inline"><a className="text-brand" href={`tel:${order.phone.replace(/[^\d+]/g, "")}`}>{order.phone}</a></dd></div>
+          {order.telegram && (
+            <div>
+              <dt className="inline text-gray-500">Telegram: </dt>
+              <dd className="inline">
+                <a className="text-brand" href={`https://t.me/${order.telegram}`} target="_blank" rel="noreferrer">@{order.telegram}</a>
+              </dd>
+            </div>
+          )}
           <div><dt className="inline text-gray-500">Город: </dt><dd className="inline">{order.city}</dd></div>
           <div><dt className="inline text-gray-500">Адрес: </dt><dd className="inline">{order.address}</dd></div>
           {order.comment && <div><dt className="inline text-gray-500">Комментарий: </dt><dd className="inline whitespace-pre-line">{order.comment}</dd></div>}

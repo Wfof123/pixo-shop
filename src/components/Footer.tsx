@@ -27,22 +27,6 @@ export function InfoBlocks() {
 export function Footer() {
   return (
     <footer id="contacts" className="mt-20 bg-ink text-white">
-      <div className="mx-auto max-w-7xl px-5 pt-10 sm:px-8">
-        <a
-          href={shop.channel}
-          target="_blank"
-          rel="noreferrer"
-          className="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-white/5 p-5 transition hover:bg-white/10"
-        >
-          <div>
-            <p className="text-lg font-black">Новости и новинки</p>
-            <p className="text-sm font-medium text-white/70">
-              Свежие модели, скидки и готовые заказы — в нашем Telegram-канале {shop.channelHandle}.
-            </p>
-          </div>
-          <span className="btn bg-white text-ink">Открыть канал</span>
-        </a>
-      </div>
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-4">
         <div className="md:col-span-2">
           <p className="text-3xl font-black text-white">{shop.name}</p>

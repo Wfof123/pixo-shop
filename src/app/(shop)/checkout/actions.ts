@@ -10,7 +10,7 @@ export type CheckoutState = {
   number?: number;
   total?: number;
   error?: string;
-  fields?: Partial<Record<"name" | "phone" | "city" | "address" | "comment", string>>;
+  fields?: Partial<Record<"name" | "phone" | "telegram" | "city" | "address" | "comment", string>>;
   values?: Record<string, string>;
 };
 
@@ -18,7 +18,8 @@ const recent = new Map<string, number[]>();
 
 export async function placeOrder(_prev: CheckoutState, form: FormData): Promise<CheckoutState> {
   const get = (k: string) => String(form.get(k) ?? "").trim();
-  const values = { name: get("name"), phone: get("phone"), city: get("city"), address: get("address"), comment: get("comment") };
+  const tgRaw = get("telegram").replace(/^https?:\/\/(t\.me|telegram\.me)\//i, "").replace(/^@/, "").trim();
+  const values = { name: get("name"), phone: get("phone"), telegram: tgRaw, city: get("city"), address: get("address"), comment: get("comment") };
 
   // ловушка для ботов: скрытое поле должно остаться пустым
   if (get("website")) return { ok: false, error: "Не удалось отправить заказ", values };
@@ -33,6 +34,7 @@ export async function placeOrder(_prev: CheckoutState, form: FormData): Promise<
   if (values.name.length < 2 || values.name.length > 80) fields.name = "Введите имя";
   const digits = values.phone.replace(/\D/g, "");
   if (digits.length < 10 || digits.length > 15) fields.phone = "Введите номер телефона полностью";
+  if (!/^[a-zA-Z0-9_]{3,32}$/.test(values.telegram)) fields.telegram = "Укажите ник в Telegram, например @maks";
   if (values.city.length < 2 || values.city.length > 80) fields.city = "Введите город";
   if (values.address.length < 5 || values.address.length > 300) fields.address = "Введите адрес доставки";
   if (values.comment.length > 1000) fields.comment = "Комментарий слишком длинный";
@@ -61,6 +63,7 @@ export async function placeOrder(_prev: CheckoutState, form: FormData): Promise<
     const number = await createOrder({
       customer_name: values.name,
       phone: values.phone,
+      telegram: values.telegram,
       city: values.city,
       address: values.address,
       comment: values.comment,
