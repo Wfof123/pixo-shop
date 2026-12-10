@@ -12,6 +12,14 @@ export const shop = {
   deliveryPrice: 350, // стоимость доставки, если сумма меньше
 };
 
+// Оплата переводом на карту. Чтобы выключить — поставьте enabled: false.
+export const payment = {
+  enabled: true,
+  cardNumber: "2202 2088 5707 3382",
+  cardHolder: "Даниил Коротенко",
+  note: "После перевода пришлите чек на почту или в Telegram — мы подтвердим заказ и отправим его.",
+};
+
 export function deliveryCost(subtotal: number) {
   if (subtotal <= 0) return 0;
   return subtotal >= shop.freeDeliveryFrom ? 0 : shop.deliveryPrice;
