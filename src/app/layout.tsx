@@ -14,6 +14,13 @@ export const metadata: Metadata = {
   title: { default: `${shop.name} — ${shop.tagline}`, template: `%s — ${shop.name}` },
   description: shop.tagline,
   icons: { icon: "/icon.svg" },
+  openGraph: {
+    type: "website",
+    locale: "ru_RU",
+    siteName: shop.name,
+    title: `${shop.name} — ${shop.tagline}`,
+    description: shop.tagline,
+  },
 };
 
 export const viewport: Viewport = {

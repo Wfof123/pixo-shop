@@ -6,7 +6,7 @@ import { BuyBox } from "@/components/BuyBox";
 import { ProductCard } from "@/components/ProductCard";
 import { Price } from "@/components/Price";
 import { ProductGallery } from "@/components/ProductGallery";
-import { ArrowLeftIcon, TruckIcon } from "@/components/icons";
+import { TruckIcon } from "@/components/icons";
 import { shop } from "@/lib/config";
 import { discountPercent } from "@/lib/format";
 import { getProductBySlug, listCategories, listProducts } from "@/lib/store";
@@ -39,9 +39,17 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
 
   return (
     <div className="mx-auto max-w-7xl px-5 py-6 sm:px-8 sm:py-10">
-      <Link href="/#catalog" className="inline-flex items-center gap-2 font-bold text-gray-400 hover:text-brand">
-        <ArrowLeftIcon className="h-5 w-5" /> Назад в каталог
-      </Link>
+      <nav className="flex flex-wrap items-center gap-2 text-sm font-bold text-gray-500">
+        <Link href="/" className="hover:text-brand">Главная</Link>
+        <span className="text-gray-600">/</span>
+        <Link href="/#catalog" className="hover:text-brand">Каталог</Link>
+        {category && (
+          <>
+            <span className="text-gray-600">/</span>
+            <span className="text-gray-400">{category.name}</span>
+          </>
+        )}
+      </nav>
 
       <div className="mt-5 grid gap-8 md:grid-cols-2 md:gap-12">
         <ProductGallery images={product.images} name={product.name} badge={badges} />
@@ -59,6 +67,24 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
             <TruckIcon className="mt-0.5 h-6 w-6 shrink-0 text-brand" />
             <p>Бесплатная доставка от {shop.freeDeliveryFrom.toLocaleString("ru-RU")} ₽. Оплата переводом на карту после заказа.</p>
           </div>
+          <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
+            <div className="rounded-2xl border border-white/10 bg-panel px-4 py-3">
+              <dt className="text-gray-500">Размер рамки</dt>
+              <dd className="mt-0.5 font-extrabold text-ink">A4 · 21 × 29,7 см</dd>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-panel px-4 py-3">
+              <dt className="text-gray-500">Материал</dt>
+              <dd className="mt-0.5 font-extrabold text-ink">PLA, ручная покраска</dd>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-panel px-4 py-3">
+              <dt className="text-gray-500">Крепление</dt>
+              <dd className="mt-0.5 font-extrabold text-ink">Петля на обороте</dd>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-panel px-4 py-3">
+              <dt className="text-gray-500">Гарантия</dt>
+              <dd className="mt-0.5 font-extrabold text-ink">Замена при браке</dd>
+            </div>
+          </dl>
           <h2 className="mt-8 text-xl font-extrabold">Описание</h2>
           <div className="mt-2 space-y-3 text-lg font-medium leading-relaxed text-gray-200">
             {product.description.split(/\n+/).filter(Boolean).map((para, i) => <p key={i}>{para}</p>)}

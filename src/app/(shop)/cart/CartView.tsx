@@ -22,7 +22,7 @@ export function CartView() {
           <BagIcon className="h-12 w-12" />
         </div>
         <h1 className="mt-6 text-3xl font-black">Корзина пуста</h1>
-        <p className="mt-2 font-medium text-gray-400">Загляните в каталог — там много интересного.</p>
+        <p className="mt-2 font-medium text-gray-400">Загляните в каталог — там наши работы в рамках.</p>
         <Link href="/#catalog" className="btn-primary mt-8">Перейти в каталог</Link>
       </div>
     );
