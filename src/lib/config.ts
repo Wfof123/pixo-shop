@@ -6,6 +6,8 @@ export const shop = {
   email: "korotinmaksaj@gmail.com",
   telegram: "https://t.me/zerokS2012",
   telegramHandle: "@zerokS2012",
+  channel: "https://t.me/zerokS_3D",
+  channelHandle: "@zerokS_3D",
   city: "Ковров",
   workHours: "Ежедневно с 10:00 до 20:00",
   currency: "₽",
