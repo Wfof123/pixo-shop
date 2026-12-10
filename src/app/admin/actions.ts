@@ -4,8 +4,9 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import {
-  createSession, destroySession, loginAllowed, registerFailedLogin, requireAdmin, resetLogin, verifyPassword,
+  createSession, destroySession, requireAdmin, verifyPassword,
 } from "@/lib/auth";
+import { clientIp, hitLimit } from "@/lib/rate-limit";
 import { slugify } from "@/lib/format";
 import * as store from "@/lib/store";
 import { ORDER_STATUSES, type OrderStatus } from "@/lib/types";
@@ -15,16 +16,17 @@ export type FormState = { ok?: boolean; error?: string; message?: string };
 /* ---------- Вход ---------- */
 
 export async function loginAction(_prev: FormState, form: FormData): Promise<FormState> {
-  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  if (!loginAllowed(ip)) return { error: "Слишком много попыток. Подождите 10 минут." };
+  const ip = clientIp(await headers());
+  // не больше 8 попыток входа за 10 минут с одного адреса
+  if (!(await hitLimit(`login:${ip}`, 8, 600))) {
+    return { error: "Слишком много попыток. Подождите 10 минут." };
+  }
   const password = String(form.get("password") ?? "");
   const ok = password.length > 0 && password.length < 200 && (await verifyPassword(password));
   if (!ok) {
-    registerFailedLogin(ip);
     await new Promise((r) => setTimeout(r, 600));
     return { error: "Неверный пароль" };
   }
-  resetLogin(ip);
   await createSession();
   redirect("/admin");
 }

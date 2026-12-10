@@ -74,21 +74,3 @@ export async function isAdmin(): Promise<boolean> {
 export async function requireAdmin() {
   if (!(await isAdmin())) redirect("/admin/login");
 }
-
-/* Простая защита от перебора пароля: не более 5 попыток за 10 минут с одного IP */
-const attempts = new Map<string, { count: number; until: number }>();
-export function loginAllowed(ip: string) {
-  const now = Date.now();
-  const a = attempts.get(ip);
-  if (!a || a.until < now) return true;
-  return a.count < 5;
-}
-export function registerFailedLogin(ip: string) {
-  const now = Date.now();
-  const a = attempts.get(ip);
-  if (!a || a.until < now) attempts.set(ip, { count: 1, until: now + 10 * 60_000 });
-  else a.count++;
-}
-export function resetLogin(ip: string) {
-  attempts.delete(ip);
-}

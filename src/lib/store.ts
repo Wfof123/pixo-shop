@@ -165,6 +165,12 @@ export async function deleteProduct(id: string) {
 /** Загрузка фото. В Supabase — в Storage, в демо-режиме — data URL в памяти. */
 export async function uploadImage(file: File): Promise<string> {
   const buf = Buffer.from(await file.arrayBuffer());
+  const head = buf.subarray(0, 12);
+  const isJpeg = head[0] === 0xff && head[1] === 0xd8;
+  const isPng = head.subarray(0, 4).toString("ascii") === "\x89PNG";
+  const isGif = head.subarray(0, 3).toString("ascii") === "GIF";
+  const isWebp = head.subarray(0, 4).toString("ascii") === "RIFF" && head.subarray(8, 12).toString("ascii") === "WEBP";
+  if (!isJpeg && !isPng && !isGif && !isWebp) throw new Error("Файл не похож на изображение");
   if (!isSupabaseConfigured) return `data:${file.type};base64,${buf.toString("base64")}`;
   const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
   const path = `products/${new Date().toISOString().slice(0, 10)}/${randomUUID()}.${ext}`;

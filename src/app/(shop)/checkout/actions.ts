@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { deliveryCost } from "@/lib/config";
+import { clientIp, hitLimit } from "@/lib/rate-limit";
 import { createOrder, getProductsByIds } from "@/lib/store";
 import type { OrderItem } from "@/lib/types";
 
@@ -14,8 +15,6 @@ export type CheckoutState = {
   values?: Record<string, string>;
 };
 
-const recent = new Map<string, number[]>();
-
 export async function placeOrder(_prev: CheckoutState, form: FormData): Promise<CheckoutState> {
   const get = (k: string) => String(form.get(k) ?? "").trim();
   const tgRaw = get("telegram").replace(/^https?:\/\/(t\.me|telegram\.me)\//i, "").replace(/^@/, "").trim();
@@ -25,10 +24,10 @@ export async function placeOrder(_prev: CheckoutState, form: FormData): Promise<
   if (get("website")) return { ok: false, error: "Не удалось отправить заказ", values };
 
   // не более 10 заказов за 10 минут с одного адреса
-  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  const now = Date.now();
-  const times = (recent.get(ip) ?? []).filter((t) => now - t < 600_000);
-  if (times.length >= 10) return { ok: false, error: "Слишком много заказов подряд. Попробуйте позже.", values };
+  const ip = clientIp(await headers());
+  if (!(await hitLimit(`order:${ip}`, 10, 600))) {
+    return { ok: false, error: "Слишком много заказов подряд. Попробуйте позже.", values };
+  }
 
   const fields: CheckoutState["fields"] = {};
   if (values.name.length < 2 || values.name.length > 80) fields.name = "Введите имя";
@@ -72,8 +71,6 @@ export async function placeOrder(_prev: CheckoutState, form: FormData): Promise<
       delivery,
       total: subtotal + delivery,
     });
-    times.push(now);
-    recent.set(ip, times);
     return { ok: true, number, total: subtotal + delivery };
   } catch (e) {
     console.error(e);
