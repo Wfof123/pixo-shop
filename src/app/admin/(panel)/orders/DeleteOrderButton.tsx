@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useTransition } from "react";
 import { deleteOrderAction } from "@/app/admin/actions";
@@ -10,7 +10,7 @@ export function DeleteOrderButton({ id }: { id: string }) {
     return (
       <button
         onClick={() => setConfirm(true)}
-        className="rounded-full border-2 border-gray-200 px-3 py-1 text-xs font-extrabold text-red-500 hover:border-red-300 hover:bg-red-50"
+        className="rounded-full border-2 border-white/10 px-3 py-1 text-xs font-extrabold text-red-500 hover:border-red-300 hover:bg-red-50"
       >
         Удалить
       </button>
@@ -31,10 +31,11 @@ export function DeleteOrderButton({ id }: { id: string }) {
       </button>
       <button
         onClick={() => setConfirm(false)}
-        className="rounded-full px-2 py-1 text-xs font-extrabold text-gray-500 hover:bg-gray-100"
+        className="rounded-full px-2 py-1 text-xs font-extrabold text-gray-400 hover:bg-white/10"
       >
         Отмена
       </button>
     </span>
   );
 }
+

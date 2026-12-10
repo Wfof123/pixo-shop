@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import type { Metadata } from "next";
 import { payment, shop } from "@/lib/config";
 import { formatPrice } from "@/lib/format";
@@ -15,7 +15,7 @@ export default async function PayPage({ searchParams }: PageProps<"/pay">) {
     return (
       <div className="mx-auto max-w-xl px-5 py-16 text-center">
         <h1 className="text-3xl font-black">Оплата при получении</h1>
-        <p className="mt-3 font-medium text-gray-600">Оплатить заказ онлайн нельзя — рассчитаетесь при получении.</p>
+        <p className="mt-3 font-medium text-gray-300">Оплатить заказ онлайн нельзя — рассчитаетесь при получении.</p>
         <Link href="/" className="btn-primary mt-8">Вернуться в магазин</Link>
       </div>
     );
@@ -39,7 +39,7 @@ export default async function PayPage({ searchParams }: PageProps<"/pay">) {
         {total > 0 && <p className="text-sm font-semibold text-white/90">Сумма: {formatPrice(total)}</p>}
       </div>
 
-      <ol className="mt-6 space-y-3 text-base font-medium text-gray-700">
+      <ol className="mt-6 space-y-3 text-base font-medium text-gray-200">
         <li className="flex gap-3">
           <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-light text-sm font-black text-brand">1</span>
           Переведите сумму по номеру карты выше.
@@ -60,14 +60,14 @@ export default async function PayPage({ searchParams }: PageProps<"/pay">) {
         </li>
       </ol>
 
-      <p className="mt-6 text-sm font-medium text-gray-500">{payment.note}</p>
-      <p className="mt-1 text-sm font-medium text-gray-500">
+      <p className="mt-6 text-sm font-medium text-gray-400">{payment.note}</p>
+      <p className="mt-1 text-sm font-medium text-gray-400">
         Если что-то пошло не так — напишите на почту{" "}
         <a className="font-bold text-brand underline" href={`mailto:${shop.email}`}>{shop.email}</a>{" "}
         или в Telegram{" "}
         <a className="font-bold text-brand underline" href={shop.telegram} target="_blank" rel="noreferrer">{shop.telegramHandle}</a>.
       </p>
-      <p className="mt-1 text-sm font-medium text-gray-500">
+      <p className="mt-1 text-sm font-medium text-gray-400">
         Вопросы по доставке — <a className="font-bold text-ink" href={`tel:${shop.phone.replace(/[^\d+]/g, "")}`}>{shop.phone}</a>
       </p>
 
@@ -78,3 +78,4 @@ export default async function PayPage({ searchParams }: PageProps<"/pay">) {
     </div>
   );
 }
+

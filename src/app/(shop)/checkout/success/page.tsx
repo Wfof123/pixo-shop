@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import type { Metadata } from "next";
 import { CheckIcon } from "@/components/icons";
 import { shop, payment } from "@/lib/config";
@@ -18,11 +18,11 @@ export default async function SuccessPage({ searchParams }: PageProps<"/checkout
       <h1 className="mt-6 text-3xl font-black sm:text-4xl">Спасибо за заказ!</h1>
       {order && <p className="mt-3 text-xl font-extrabold text-brand">Заказ № {order} принят</p>}
       {total > 0 && (
-        <p className="mt-1 font-bold text-gray-600">
+        <p className="mt-1 font-bold text-gray-300">
           {payment.enabled ? "Сумма к оплате" : "Сумма к оплате при получении"}: {formatPrice(total)}
         </p>
       )}
-      <p className="mt-4 font-medium text-gray-600">
+      <p className="mt-4 font-medium text-gray-300">
         Мы свяжемся с вами в ближайшее время, чтобы подтвердить заказ и согласовать доставку. Если есть вопросы — звоните: <a className="font-bold text-ink" href={`tel:${shop.phone.replace(/[^\d+]/g, "")}`}>{shop.phone}</a>
       </p>
 
@@ -30,12 +30,12 @@ export default async function SuccessPage({ searchParams }: PageProps<"/checkout
         <>
           <div className="mt-8 rounded-3xl border-2 border-brand-sky bg-brand-light p-5 text-left">
             <p className="text-lg font-black">Оплата переводом на карту</p>
-            <p className="mt-2 text-sm font-medium text-gray-700">{payment.note}</p>
+            <p className="mt-2 text-sm font-medium text-gray-200">{payment.note}</p>
             <p className="mt-2 text-sm font-bold">
               Чек — в Telegram{" "}
               <a className="text-brand underline" href={shop.telegram} target="_blank" rel="noreferrer">{shop.telegramHandle}</a>
             </p>
-            <p className="mt-1 text-sm font-medium text-gray-600">
+            <p className="mt-1 text-sm font-medium text-gray-300">
               Если что-то пошло не так — напишите на{" "}
               <a className="font-bold text-brand underline" href={`mailto:${shop.email}`}>{shop.email}</a>{" "}
               или в Telegram{" "}
@@ -49,7 +49,7 @@ export default async function SuccessPage({ searchParams }: PageProps<"/checkout
             >
               Оплатить {total > 0 ? formatPrice(total) : "заказ"}
             </Link>
-            <Link href="/" className="text-sm font-bold text-gray-500 hover:text-ink">Вернуться в магазин</Link>
+            <Link href="/" className="text-sm font-bold text-gray-400 hover:text-ink">Вернуться в магазин</Link>
           </div>
         </>
       ) : (
@@ -58,3 +58,4 @@ export default async function SuccessPage({ searchParams }: PageProps<"/checkout
     </div>
   );
 }
+

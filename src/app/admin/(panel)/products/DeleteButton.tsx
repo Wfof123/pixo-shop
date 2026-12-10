@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useTransition } from "react";
 import { deleteProductAction } from "../../actions";
@@ -22,7 +22,8 @@ export function DeleteButton({ id }: { id: string }) {
       >
         {pending ? "Удаляем…" : "Точно удалить"}
       </button>
-      <button onClick={() => setConfirm(false)} className="btn !px-3 !py-2 text-sm text-gray-500 hover:bg-gray-100">Отмена</button>
+      <button onClick={() => setConfirm(false)} className="btn !px-3 !py-2 text-sm text-gray-400 hover:bg-white/10">Отмена</button>
     </div>
   );
 }
+

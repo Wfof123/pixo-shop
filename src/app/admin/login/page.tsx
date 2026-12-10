@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { authMode, isAdmin } from "@/lib/auth";
 import { shop } from "@/lib/config";
@@ -12,9 +12,9 @@ export default async function LoginPage() {
   const mode = authMode();
   return (
     <div className="grid min-h-dvh place-items-center bg-brand px-5 py-10">
-      <div className="w-full max-w-sm rounded-[2.5rem] bg-white p-8 shadow-2xl">
+      <div className="w-full max-w-sm rounded-[2.5rem] bg-panel p-8 shadow-2xl">
         <p className="text-center text-3xl font-black text-brand">{shop.name}</p>
-        <h1 className="mt-1 text-center text-lg font-extrabold text-gray-500">Админ-панель</h1>
+        <h1 className="mt-1 text-center text-lg font-extrabold text-gray-400">Админ-панель</h1>
         {mode === "demo" && (
           <p className="mt-5 rounded-2xl bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-800">
             Демо-режим: пароль <b>demo12345</b>. Задайте свой пароль в настройках перед запуском магазина.
@@ -30,3 +30,4 @@ export default async function LoginPage() {
     </div>
   );
 }
+

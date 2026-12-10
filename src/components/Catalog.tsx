@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo, useRef, useState, useEffect } from "react";
 import type { Category, Product } from "@/lib/types";
@@ -76,7 +76,7 @@ export function Catalog({ products, categories }: { products: Product[]; categor
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex items-center gap-1.5 rounded-full border-2 px-4 py-2 text-sm font-bold transition ${active ? "border-brand bg-brand text-white" : "border-gray-200 bg-white hover:border-brand"}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border-2 px-4 py-2 text-sm font-bold transition ${active ? "border-brand bg-brand text-white" : "border-white/10 bg-panel hover:border-brand"}`}
     >
       {active && <CheckIcon className="h-4 w-4" />}
       {label}
@@ -109,11 +109,11 @@ export function Catalog({ products, categories }: { products: Product[]; categor
 
         <div className="ml-auto flex items-center gap-1">
           <div ref={sortRef} className="relative">
-            <button onClick={() => setSortOpen((v) => !v)} aria-label="Сортировка" className={`rounded-full p-2.5 transition hover:bg-gray-100 ${sort !== "popular" ? "text-brand" : ""}`}>
+            <button onClick={() => setSortOpen((v) => !v)} aria-label="Сортировка" className={`rounded-full p-2.5 transition hover:bg-white/10 ${sort !== "popular" ? "text-brand" : ""}`}>
               <SortIcon className="h-7 w-7" />
             </button>
             {sortOpen && (
-              <div className="absolute right-0 top-full z-20 mt-2 w-60 animate-pop overflow-hidden rounded-3xl border-2 border-brand bg-white p-2 shadow-card">
+              <div className="absolute right-0 top-full z-20 mt-2 w-60 animate-pop overflow-hidden rounded-3xl border-2 border-brand bg-panel p-2 shadow-card">
                 {SORTS.map((s) => (
                   <button
                     key={s.value}
@@ -127,7 +127,7 @@ export function Catalog({ products, categories }: { products: Product[]; categor
               </div>
             )}
           </div>
-          <button onClick={() => setSearchOpen((v) => !v)} aria-label="Поиск" className={`rounded-full p-2.5 transition hover:bg-gray-100 ${query ? "text-brand" : ""}`}>
+          <button onClick={() => setSearchOpen((v) => !v)} aria-label="Поиск" className={`rounded-full p-2.5 transition hover:bg-white/10 ${query ? "text-brand" : ""}`}>
             <SearchIcon className="h-7 w-7" />
           </button>
         </div>
@@ -145,7 +145,7 @@ export function Catalog({ products, categories }: { products: Product[]; categor
             type="search"
           />
           {query && (
-            <button onClick={() => setQuery("")} aria-label="Очистить" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-gray-500 hover:bg-gray-100">
+            <button onClick={() => setQuery("")} aria-label="Очистить" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-gray-400 hover:bg-white/10">
               <CloseIcon className="h-5 w-5" />
             </button>
           )}
@@ -153,7 +153,7 @@ export function Catalog({ products, categories }: { products: Product[]; categor
       )}
 
       {filtersOpen && (
-        <div className="mt-3 animate-pop rounded-[2rem] border-2 border-brand-light bg-white p-5 shadow-card">
+        <div className="mt-3 animate-pop rounded-[2rem] border-2 border-brand-light bg-panel p-5 shadow-card">
           <p className="mb-3 font-extrabold">Показать</p>
           <div className="flex flex-wrap gap-2">
             {chip(onlySale, () => setOnlySale((v) => !v), "Со скидкой")}
@@ -183,10 +183,11 @@ export function Catalog({ products, categories }: { products: Product[]; categor
       ) : (
         <div className="mt-8 rounded-[2rem] bg-card p-10 text-center">
           <p className="text-xl font-extrabold">Ничего не нашлось</p>
-          <p className="mt-2 font-medium text-gray-500">Попробуйте изменить запрос или сбросить фильтры.</p>
+          <p className="mt-2 font-medium text-gray-400">Попробуйте изменить запрос или сбросить фильтры.</p>
           <button onClick={resetAll} className="btn-primary mt-5">Сбросить всё</button>
         </div>
       )}
     </section>
   );
 }
+

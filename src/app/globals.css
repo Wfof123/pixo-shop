@@ -1,14 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #3078f5;
-  --color-brand-dark: #1f5fd6;
-  --color-brand-light: #e8f0fe;
-  --color-brand-sky: #b9d6ff;
-  --color-card: #f7f7f9;
-  --color-ink: #111111;
+  --color-brand: #ff6a00;
+  --color-brand-dark: #e35c00;
+  --color-brand-light: #1b2129;
+  --color-brand-sky: #2a3340;
+  --color-panel: #12161d;
+  --color-panel-2: #171c25;
+  --color-night: #07090d;
+  --color-card: #0f131a;
+  --color-ink: #e9edf3;
   --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
-  --shadow-card: 0 22px 30px -18px rgb(20 40 90 / 0.35), 0 4px 10px -4px rgb(20 40 90 / 0.12);
+  --shadow-card: 0 24px 40px -24px rgb(0 0 0 / 0.9), 0 2px 10px -4px rgb(0 0 0 / 0.6);
   --animate-marquee: marquee 22s linear infinite;
   --animate-pop: pop 0.25s ease-out;
   --animate-toast: toast 2.2s ease-in-out both;
@@ -34,8 +37,13 @@ html {
 }
 
 body {
-  background: #ffffff;
+  background: var(--color-night);
   color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-brand);
+  color: #fff;
 }
 
 /* скрытая полоса прокрутки для горизонтальных лент */
@@ -46,14 +54,14 @@ body {
 
 
 @utility field {
-  @apply w-full rounded-2xl border-2 border-gray-200 bg-white px-4 py-3 text-base font-medium outline-none transition placeholder:text-gray-400 focus:border-brand;
+  @apply w-full rounded-2xl border-2 border-white/10 bg-panel-2 px-4 py-3 text-base font-medium text-ink outline-none transition placeholder:text-gray-500 focus:border-brand;
 }
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-extrabold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility btn-primary {
-  @apply btn bg-brand text-white shadow-[0_10px_20px_-10px_rgb(48_120_245/0.8)] hover:bg-brand-dark;
+  @apply btn bg-brand text-white shadow-[0_10px_24px_-12px_rgb(255_106_0/0.9)] hover:bg-brand-dark;
 }
 @utility btn-outline {
-  @apply btn border-2 border-brand text-brand hover:bg-brand-light;
+  @apply btn border-2 border-brand text-brand hover:bg-brand/10;
 }

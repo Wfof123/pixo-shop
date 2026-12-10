@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -57,7 +57,7 @@ export function CheckoutForm() {
     <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
       <h1 className="text-3xl font-black sm:text-5xl">Оформление заказа</h1>
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
-        <form action={action} className="flex flex-col gap-5 rounded-[2rem] border-4 border-brand bg-white p-5 shadow-card sm:p-8" noValidate>
+        <form action={action} className="flex flex-col gap-5 rounded-[2rem] border-4 border-brand bg-panel p-5 shadow-card sm:p-8" noValidate>
           <input type="hidden" name="items" value={JSON.stringify(items.map((i) => ({ productId: i.productId, qty: i.qty })))} />
           <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
           <div className="grid gap-5 sm:grid-cols-2">
@@ -72,7 +72,7 @@ export function CheckoutForm() {
             defaultValue={v.telegram}
             error={f.telegram}
           />
-          <p className="-mt-3 text-sm font-medium text-gray-500">Нужен, чтобы мы могли написать вам по заказу.</p>
+          <p className="-mt-3 text-sm font-medium text-gray-400">Нужен, чтобы мы могли написать вам по заказу.</p>
           <Field name="city" label="Город" placeholder="Например, Москва" autoComplete="address-level2" required defaultValue={v.city} error={f.city} />
           <Field name="address" label="Адрес доставки" placeholder="Улица, дом, квартира или пункт выдачи" autoComplete="street-address" required defaultValue={v.address} error={f.address} />
           <Field name="comment" label="Комментарий к заказу" placeholder="Цвет, удобное время звонка, пожелания…" textarea defaultValue={v.comment} error={f.comment} />
@@ -82,7 +82,7 @@ export function CheckoutForm() {
           <button type="submit" disabled={pending} className="btn-primary w-full !py-4 text-lg">
             {pending ? "Отправляем…" : `Подтвердить заказ на ${formatPrice(subtotal + delivery)}`}
           </button>
-          <p className="text-center text-sm font-medium text-gray-500">Мы напишем вам в Telegram или позвоним, чтобы подтвердить заказ.</p>
+          <p className="text-center text-sm font-medium text-gray-400">Мы напишем вам в Telegram или позвоним, чтобы подтвердить заказ.</p>
         </form>
 
         <aside className="h-fit rounded-[2rem] bg-brand-light p-6 lg:sticky lg:top-28">
@@ -90,18 +90,18 @@ export function CheckoutForm() {
           <ul className="mt-4 space-y-3">
             {items.map((i) => (
               <li key={i.productId} className="flex items-center gap-3">
-                <div className="h-14 w-14 shrink-0 rounded-2xl bg-white p-1"><ProductImage src={i.image} alt={i.name} className="h-full w-full" /></div>
+                <div className="h-14 w-14 shrink-0 rounded-2xl bg-panel p-1"><ProductImage src={i.image} alt={i.name} className="h-full w-full" /></div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-bold">{i.name}</p>
-                  <p className="text-sm font-semibold text-gray-500">{i.qty} × {formatPrice(i.price)}</p>
+                  <p className="text-sm font-semibold text-gray-400">{i.qty} × {formatPrice(i.price)}</p>
                 </div>
                 <span className="font-extrabold">{formatPrice(i.qty * i.price)}</span>
               </li>
             ))}
           </ul>
           <dl className="mt-5 space-y-2 border-t-2 border-white pt-4 font-semibold">
-            <div className="flex justify-between"><dt className="text-gray-600">Товары</dt><dd>{formatPrice(subtotal)}</dd></div>
-            <div className="flex justify-between"><dt className="text-gray-600">Доставка</dt><dd>{delivery === 0 ? "Бесплатно" : formatPrice(delivery)}</dd></div>
+            <div className="flex justify-between"><dt className="text-gray-300">Товары</dt><dd>{formatPrice(subtotal)}</dd></div>
+            <div className="flex justify-between"><dt className="text-gray-300">Доставка</dt><dd>{delivery === 0 ? "Бесплатно" : formatPrice(delivery)}</dd></div>
             <div className="flex items-baseline justify-between pt-2"><dt className="text-lg font-extrabold">Итого</dt><dd className="text-2xl font-black">{formatPrice(subtotal + delivery)}</dd></div>
           </dl>
           <Link href="/cart" className="mt-4 block text-center font-bold text-brand">Изменить корзину</Link>
@@ -110,3 +110,4 @@ export function CheckoutForm() {
     </div>
   );
 }
+

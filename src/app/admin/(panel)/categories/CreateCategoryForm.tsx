@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useActionState, useEffect, useRef } from "react";
 import { createCategoryAction, type FormState } from "../../actions";
@@ -10,7 +10,7 @@ export function CreateCategoryForm() {
     if (state.ok) ref.current?.reset();
   }, [state]);
   return (
-    <form ref={ref} action={action} className="mt-6 rounded-3xl bg-white p-5 shadow-sm">
+    <form ref={ref} action={action} className="mt-6 rounded-3xl bg-panel p-5 shadow-sm">
       <p className="mb-3 font-extrabold">Новая категория</p>
       <div className="flex flex-col gap-2 sm:flex-row">
         <input name="name" required placeholder="Например, Подарки" className="field" />
@@ -21,3 +21,4 @@ export function CreateCategoryForm() {
     </form>
   );
 }
+

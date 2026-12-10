@@ -1,7 +1,7 @@
 // Основные настройки магазина. Меняйте тексты и контакты здесь.
 export const shop = {
   name: "Pixo Shop",
-  tagline: "Фигурки, игрушки и декор, напечатанные на 3D-принтере",
+  tagline: "Коллекционные скины CS в рамках",
   phone: "+7 (915) 799-02-02",
   email: "korotinmaksaj@gmail.com",
   telegram: "https://t.me/zerokS2012",

@@ -1,4 +1,4 @@
-import { Catalog } from "@/components/Catalog";
+﻿import { Catalog } from "@/components/Catalog";
 import { InfoBlocks } from "@/components/Footer";
 import { Hero, Marquee } from "@/components/Hero";
 import { ProductRow } from "@/components/ProductRow";
@@ -19,7 +19,7 @@ export default async function HomePage() {
         <Catalog products={products} categories={categories} />
       </div>
       <ProductRow id="popular" title="Популярное" subtitle="То, что покупают чаще всего" products={popular} />
-      <ProductRow id="new" title="Новинки" subtitle="Свежие модели из нашей мастерской" products={fresh} />
+      <ProductRow id="new" title="Новинки" subtitle="Последние поступления" products={fresh} />
       <InfoBlocks />
     </>
   );

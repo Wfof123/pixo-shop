@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { QtyStepper } from "@/components/BuyBox";
@@ -22,7 +22,7 @@ export function CartView() {
           <BagIcon className="h-12 w-12" />
         </div>
         <h1 className="mt-6 text-3xl font-black">Корзина пуста</h1>
-        <p className="mt-2 font-medium text-gray-500">Загляните в каталог — там много интересного.</p>
+        <p className="mt-2 font-medium text-gray-400">Загляните в каталог — там много интересного.</p>
         <Link href="/#catalog" className="btn-primary mt-8">Перейти в каталог</Link>
       </div>
     );
@@ -39,7 +39,7 @@ export function CartView() {
         <ul className="flex flex-col gap-4">
           {items.map((i) => (
             <li key={i.productId} className="flex gap-4 rounded-[2rem] border-4 border-brand bg-card p-3 shadow-card sm:p-4">
-              <Link href={`/product/${i.slug}`} className="h-24 w-24 shrink-0 rounded-3xl bg-white p-2 sm:h-28 sm:w-28">
+              <Link href={`/product/${i.slug}`} className="h-24 w-24 shrink-0 rounded-3xl bg-panel p-2 sm:h-28 sm:w-28">
                 <ProductImage src={i.image} alt={i.name} className="h-full w-full" />
               </Link>
               <div className="flex min-w-0 flex-1 flex-col">
@@ -49,7 +49,7 @@ export function CartView() {
                     <TrashIcon className="h-5 w-5" />
                   </button>
                 </div>
-                <p className="text-sm font-semibold text-gray-500">{formatPrice(i.price)} / шт.</p>
+                <p className="text-sm font-semibold text-gray-400">{formatPrice(i.price)} / шт.</p>
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2">
                   <QtyStepper small value={i.qty} onChange={(v) => setQty(i.productId, v)} />
                   <span className="text-lg font-extrabold">{formatPrice(i.price * i.qty)}</span>
@@ -62,11 +62,11 @@ export function CartView() {
         <aside className="h-fit rounded-[2rem] bg-brand-light p-6 lg:sticky lg:top-28">
           <h2 className="text-2xl font-black">Итого</h2>
           <dl className="mt-4 space-y-2 font-semibold">
-            <div className="flex justify-between"><dt className="text-gray-600">Товары</dt><dd>{formatPrice(subtotal)}</dd></div>
-            <div className="flex justify-between"><dt className="text-gray-600">Доставка</dt><dd>{delivery === 0 ? "Бесплатно" : formatPrice(delivery)}</dd></div>
+            <div className="flex justify-between"><dt className="text-gray-300">Товары</dt><dd>{formatPrice(subtotal)}</dd></div>
+            <div className="flex justify-between"><dt className="text-gray-300">Доставка</dt><dd>{delivery === 0 ? "Бесплатно" : formatPrice(delivery)}</dd></div>
           </dl>
           {left > 0 && (
-            <p className="mt-3 rounded-2xl bg-white px-4 py-3 text-sm font-bold text-brand">
+            <p className="mt-3 rounded-2xl bg-panel px-4 py-3 text-sm font-bold text-brand">
               Добавьте товаров ещё на {formatPrice(left)} — и доставка будет бесплатной
             </p>
           )}
@@ -81,3 +81,4 @@ export function CartView() {
     </div>
   );
 }
+

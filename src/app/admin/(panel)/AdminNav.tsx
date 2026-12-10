@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -17,7 +17,7 @@ export function AdminNav() {
       {items.map((i) => {
         const active = i.href === "/admin" ? path === "/admin" : path.startsWith(i.href);
         return (
-          <Link key={i.href} href={i.href} className={`shrink-0 rounded-full px-4 py-2 font-bold transition ${active ? "bg-white text-brand" : "text-white/85 hover:bg-white/15"}`}>
+          <Link key={i.href} href={i.href} className={`shrink-0 rounded-full px-4 py-2 font-bold transition ${active ? "bg-brand text-white" : "text-white/70 hover:bg-white/10 hover:text-white"}`}>
             {i.label}
           </Link>
         );
@@ -25,3 +25,4 @@ export function AdminNav() {
     </nav>
   );
 }
+

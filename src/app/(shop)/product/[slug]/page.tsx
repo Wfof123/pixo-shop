@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Badge } from "@/components/Badge";
@@ -39,7 +39,7 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
 
   return (
     <div className="mx-auto max-w-7xl px-5 py-6 sm:px-8 sm:py-10">
-      <Link href="/#catalog" className="inline-flex items-center gap-2 font-bold text-gray-500 hover:text-brand">
+      <Link href="/#catalog" className="inline-flex items-center gap-2 font-bold text-gray-400 hover:text-brand">
         <ArrowLeftIcon className="h-5 w-5" /> Назад в каталог
       </Link>
 
@@ -55,12 +55,12 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
           <div className="mt-6">
             <BuyBox product={product} />
           </div>
-          <div className="mt-6 flex items-start gap-3 rounded-3xl bg-brand-light p-5 font-semibold text-gray-700">
+          <div className="mt-6 flex items-start gap-3 rounded-3xl bg-brand-light p-5 font-semibold text-gray-200">
             <TruckIcon className="mt-0.5 h-6 w-6 shrink-0 text-brand" />
-            <p>Бесплатная доставка от {shop.freeDeliveryFrom.toLocaleString("ru-RU")} ₽. Оплата при получении.</p>
+            <p>Бесплатная доставка от {shop.freeDeliveryFrom.toLocaleString("ru-RU")} ₽. Оплата переводом на карту после заказа.</p>
           </div>
           <h2 className="mt-8 text-xl font-extrabold">Описание</h2>
-          <div className="mt-2 space-y-3 text-lg font-medium leading-relaxed text-gray-700">
+          <div className="mt-2 space-y-3 text-lg font-medium leading-relaxed text-gray-200">
             {product.description.split(/\n+/).filter(Boolean).map((para, i) => <p key={i}>{para}</p>)}
           </div>
         </div>
@@ -77,3 +77,4 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
     </div>
   );
 }
+

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 /* eslint-disable @next/next/no-img-element */
 import { useActionState, useRef, useState, startTransition } from "react";
@@ -77,7 +77,7 @@ export function ProductForm({ categories, product }: { categories: Category[]; p
   return (
     <form onSubmit={onSubmit} className="mt-6 grid gap-6 lg:grid-cols-[1fr_340px]">
       {product && <input type="hidden" name="id" value={product.id} />}
-      <div className="flex flex-col gap-5 rounded-3xl bg-white p-5 shadow-sm sm:p-6">
+      <div className="flex flex-col gap-5 rounded-3xl bg-panel p-5 shadow-sm sm:p-6">
         <label className="block">
           <span className="mb-1.5 block font-extrabold">Название *</span>
           <input name="name" required value={name} onChange={(e) => { setName(e.target.value); if (!slugTouched) setSlug(slugify(e.target.value)); }} className="field" />
@@ -106,16 +106,16 @@ export function ProductForm({ categories, product }: { categories: Category[]; p
 
         <div>
           <span className="mb-1.5 block font-extrabold">Фотографии</span>
-          <p className="mb-3 text-sm font-semibold text-gray-500">Первое фото — главное. JPG, PNG, WEBP или GIF, до 10 штук.</p>
+          <p className="mb-3 text-sm font-semibold text-gray-400">Первое фото — главное. JPG, PNG, WEBP или GIF, до 10 штук.</p>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {images.map((img, i) => (
               <div key={img.key} className={`relative rounded-2xl border-4 bg-card p-2 ${i === 0 ? "border-brand" : "border-transparent"}`}>
                 <img src={img.preview} alt="" className="aspect-square w-full object-contain" />
                 {i === 0 && <span className="absolute left-2 top-2 rounded-full bg-brand px-2 py-0.5 text-[10px] font-extrabold text-white">ГЛАВНОЕ</span>}
                 <div className="mt-2 flex justify-between gap-1">
-                  <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="rounded-full bg-white px-2.5 py-1 text-sm font-bold disabled:opacity-30" aria-label="Левее">←</button>
-                  <button type="button" onClick={() => setImages((p) => p.filter((x) => x.key !== img.key))} className="rounded-full bg-white px-2.5 py-1 text-sm font-bold text-red-500">Убрать</button>
-                  <button type="button" onClick={() => move(i, 1)} disabled={i === images.length - 1} className="rounded-full bg-white px-2.5 py-1 text-sm font-bold disabled:opacity-30" aria-label="Правее">→</button>
+                  <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="rounded-full bg-panel px-2.5 py-1 text-sm font-bold disabled:opacity-30" aria-label="Левее">←</button>
+                  <button type="button" onClick={() => setImages((p) => p.filter((x) => x.key !== img.key))} className="rounded-full bg-panel px-2.5 py-1 text-sm font-bold text-red-500">Убрать</button>
+                  <button type="button" onClick={() => move(i, 1)} disabled={i === images.length - 1} className="rounded-full bg-panel px-2.5 py-1 text-sm font-bold disabled:opacity-30" aria-label="Правее">→</button>
                 </div>
               </div>
             ))}
@@ -129,7 +129,7 @@ export function ProductForm({ categories, product }: { categories: Category[]; p
         </div>
       </div>
 
-      <div className="flex h-fit flex-col gap-5 rounded-3xl bg-white p-5 shadow-sm sm:p-6 lg:sticky lg:top-32">
+      <div className="flex h-fit flex-col gap-5 rounded-3xl bg-panel p-5 shadow-sm sm:p-6 lg:sticky lg:top-32">
         <label className="block">
           <span className="mb-1.5 block font-extrabold">Категория</span>
           <select name="category_id" defaultValue={product?.category_id ?? ""} className="field">
@@ -143,7 +143,7 @@ export function ProductForm({ categories, product }: { categories: Category[]; p
             { n: "is_new", l: "Новинка", d: product?.is_new ?? true },
             { n: "is_active", l: "Показывать на сайте", d: product?.is_active ?? true },
           ].map((c) => (
-            <label key={c.n} className="flex cursor-pointer items-center gap-3 rounded-2xl bg-gray-50 px-4 py-3 font-bold">
+            <label key={c.n} className="flex cursor-pointer items-center gap-3 rounded-2xl bg-panel-2 px-4 py-3 font-bold">
               <input type="checkbox" name={c.n} defaultChecked={c.d} className="h-5 w-5 accent-brand" />
               {c.l}
             </label>
@@ -155,3 +155,4 @@ export function ProductForm({ categories, product }: { categories: Category[]; p
     </form>
   );
 }
+

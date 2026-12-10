@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { ProductImage } from "@/components/ProductImage";
 import { requireAdmin } from "@/lib/auth";
 import { formatPrice } from "@/lib/format";
@@ -11,7 +11,7 @@ function Flag({ id, flag, on, label }: { id: string; flag: string; on: boolean; 
     <form action={toggleProductFlag}>
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="flag" value={flag} />
-      <button className={`rounded-full px-3 py-1 text-xs font-extrabold transition ${on ? "bg-brand text-white" : "bg-gray-100 text-gray-500 hover:bg-brand-light"}`} title="Нажмите, чтобы переключить">
+      <button className={`rounded-full px-3 py-1 text-xs font-extrabold transition ${on ? "bg-brand text-white" : "bg-white/10 text-gray-400 hover:bg-white/15"}`} title="Нажмите, чтобы переключить">
         {label}
       </button>
     </form>
@@ -26,17 +26,17 @@ export default async function ProductsAdmin({ searchParams }: PageProps<"/admin/
     <div>
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="text-3xl font-black">Товары</h1>
-        <span className="rounded-full bg-white px-3 py-1 font-bold text-gray-500">{products.length}</span>
+        <span className="rounded-full bg-panel px-3 py-1 font-bold text-gray-400">{products.length}</span>
         <Link href="/admin/products/new" className="btn-primary ml-auto">+ Добавить товар</Link>
       </div>
       {sp.saved && <p className="mt-4 rounded-2xl bg-emerald-50 px-4 py-3 font-bold text-emerald-700">Товар сохранён</p>}
       <div className="mt-6 grid gap-3">
         {products.map((p) => (
-          <div key={p.id} className={`flex flex-wrap items-center gap-4 rounded-3xl bg-white p-4 shadow-sm ${p.is_active ? "" : "opacity-60"}`}>
+          <div key={p.id} className={`flex flex-wrap items-center gap-4 rounded-3xl bg-panel p-4 shadow-sm ${p.is_active ? "" : "opacity-60"}`}>
             <div className="h-16 w-16 shrink-0 rounded-2xl bg-card p-1"><ProductImage src={p.images[0]} alt={p.name} className="h-full w-full" /></div>
             <div className="min-w-0 flex-1">
               <Link href={`/admin/products/${p.id}`} className="font-extrabold hover:text-brand">{p.name}</Link>
-              <p className="text-sm font-semibold text-gray-500">
+              <p className="text-sm font-semibold text-gray-400">
                 {categories.find((c) => c.id === p.category_id)?.name ?? "Без категории"} · {formatPrice(p.price)}
                 {p.old_price ? <span className="ml-1 line-through">{formatPrice(p.old_price)}</span> : null}
               </p>
@@ -52,8 +52,9 @@ export default async function ProductsAdmin({ searchParams }: PageProps<"/admin/
             </div>
           </div>
         ))}
-        {products.length === 0 && <p className="rounded-3xl bg-white p-6 font-semibold text-gray-500">Товаров пока нет.</p>}
+        {products.length === 0 && <p className="rounded-3xl bg-panel p-6 font-semibold text-gray-400">Товаров пока нет.</p>}
       </div>
     </div>
   );
 }
+
