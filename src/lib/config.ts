@@ -2,10 +2,10 @@
 export const shop = {
   name: "Pixo Shop",
   tagline: "Фигурки, игрушки и декор, напечатанные на 3D-принтере",
-  phone: "+7 (900) 000-00-00",
-  email: "hello@example.com",
+  phone: "+7 (915) 799-02-02",
+  email: "korotinmaksaj@gmail.com",
   telegram: "https://t.me/",
-  city: "Москва",
+  city: "Ковров",
   workHours: "Ежедневно с 10:00 до 20:00",
   currency: "₽",
   freeDeliveryFrom: 2000, // бесплатная доставка от этой суммы
