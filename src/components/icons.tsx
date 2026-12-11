@@ -49,3 +49,9 @@ export const HeartIcon = (p: P) => (
 export const PhoneIcon = (p: P) => (
   <svg {...base} {...p}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg>
 );
+export const SendIcon = (p: P) => (
+  <svg {...base} {...p}><path d="M22 3 11 14" /><path d="M22 3l-7 18-4-7-7-4 18-7z" /></svg>
+);
+export const SnowIcon = (p: P) => (
+  <svg {...base} {...p}><path d="M12 2v20M4 6l16 12M20 6 4 18" /></svg>
+);

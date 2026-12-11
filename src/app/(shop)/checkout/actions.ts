@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { deliveryCost } from "@/lib/config";
 import { clientIp, hitLimit } from "@/lib/rate-limit";
 import { createOrder, getProductsByIds } from "@/lib/store";
+import { notifyNewOrder } from "@/lib/telegram";
 import type { OrderItem } from "@/lib/types";
 
 export type CheckoutState = {
@@ -68,6 +69,18 @@ export async function placeOrder(_prev: CheckoutState, form: FormData): Promise<
       comment: values.comment,
       items,
       subtotal,
+      delivery,
+      total: subtotal + delivery,
+    });
+    void notifyNewOrder({
+      number,
+      name: values.name,
+      phone: values.phone,
+      telegram: values.telegram,
+      city: values.city,
+      address: values.address,
+      comment: values.comment,
+      items,
       delivery,
       total: subtotal + delivery,
     });

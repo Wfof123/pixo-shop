@@ -3,6 +3,8 @@ import Link from "next/link";
 import { shop } from "@/lib/config";
 import { formatPrice } from "@/lib/format";
 import type { Product } from "@/lib/types";
+import { Snow } from "./Snow";
+import { SnowIcon } from "./icons";
 
 export function Hero({ featured }: { featured: Product | null }) {
   return (
@@ -10,10 +12,11 @@ export function Hero({ featured }: { featured: Product | null }) {
       <div className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-[radial-gradient(120%_120%_at_15%_0%,#1d2430_0%,#0c1016_55%,#080a0e_100%)] px-6 py-10 sm:px-12 sm:py-16">
         <div className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-brand/25 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-[#ff2e4d]/10 blur-3xl" />
+        <Snow />
         <div className="relative grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-4 py-1.5 text-sm font-bold text-brand">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+              <SnowIcon className="h-4 w-4" />
               Коллекционные скины в рамках
             </span>
             <h1 className="mt-5 text-[2.2rem] font-black uppercase leading-[0.98] tracking-tight text-white sm:text-5xl lg:text-6xl">
